@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,18 +6,26 @@ using System.Threading.Tasks;
 
 namespace Pattern_CSharp
 {
+    /// <summary>
+    /// Расширяющие методы для строк.
+    /// </summary>
     public static class StringExtensions
     {
-        public static bool isPallidrome(this string text)
+        /// <summary>
+        /// Проверяет, является ли строка палиндромом.
+        /// </summary>
+        /// <param name="text">Проверяемая строка.</param>
+        /// <returns>True, если строка палиндром, иначе false.</returns>
+        public static bool IsPalindrome(this string text)
         {
-            if (text.Length == 0)
+            if (string.IsNullOrEmpty(text))
             {
                 return false;
             }
 
             for (int i = 0; i < text.Length / 2; i++)
             {
-                if (text[i] != text[text.Length - i])
+                if (text[i] != text[text.Length - 1 - i])
                 {
                     return false;
                 }

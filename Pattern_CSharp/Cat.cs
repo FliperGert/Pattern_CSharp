@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,10 +6,20 @@ using System.Threading.Tasks;
 
 namespace Pattern_CSharp
 {
+    /// <summary>
+    /// Класс, описывающий кота.
+    /// </summary>
     public class Cat : IMeowable
     {
+        /// <summary>
+        /// Имя кота.
+        /// </summary>
         public string Name { get; private set; }
 
+        /// <summary>
+        /// Создаёт кота с заданным именем.
+        /// </summary>
+        /// <param name="name">Имя кота.</param>
         public Cat(string name)
         {
             if (string.IsNullOrEmpty(name))
@@ -19,11 +29,18 @@ namespace Pattern_CSharp
             Name = name;
         }
 
+        /// <summary>
+        /// Кот мяукает один раз.
+        /// </summary>
         public void Meow()
         {
-            Console.WriteLine($"{Name}: мяу");
+            Console.WriteLine($"{Name}: мяу!");
         }
 
+        /// <summary>
+        /// Кот мяукает указанное количество раз.
+        /// </summary>
+        /// <param name="n">Количество мяуканий.</param>
         public void Meow(int n)
         {
             if (n <= 0)
@@ -37,9 +54,13 @@ namespace Pattern_CSharp
                 output += "-мяу";
             }
 
-            Console.WriteLine(output);
+            Console.WriteLine(output + "!");
         }
 
+        /// <summary>
+        /// Возвращает строковое представление кота.
+        /// </summary>
+        /// <returns>Строка вида «кот: Имя».</returns>
         public override string ToString()
         {
             return $"кот: {Name}";
